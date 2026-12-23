@@ -1,10 +1,11 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="Учет рабочих смен, сверхурочных часов и заработка по месяцам.">
+  <meta name="description" content="Учет рабочих смен, сверхурочных часов, премий и заработка по месяцам.">
   <title>Shift Planner</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -31,6 +32,8 @@
         <div><span>Обычные часы</span><strong id="regular-hours">0 ч</strong></div>
         <div><span>Сверхурочные</span><strong id="overtime-hours">0 ч</strong></div>
         <div><span>Доплата за сверхурочные</span><strong id="overtime-pay">0 ₽</strong></div>
+        <div><span>Начислено до премии</span><strong id="base-total">0 ₽</strong></div>
+        <div><span>Премия</span><strong id="bonus-total">0 ₽</strong></div>
       </div>
     </section>
 
@@ -65,6 +68,9 @@
         <label>Тариф, ₽/час
           <input id="default-rate" type="number" min="0" step="1" value="300">
         </label>
+        <label>Премия по умолчанию, %
+          <input id="default-bonus" type="number" min="0" max="500" step="1" value="100">
+        </label>
       </div>
       <button id="save-settings" class="primary-button">Сохранить настройки</button>
     </section>
@@ -89,12 +95,14 @@
         </div>
         <button type="button" id="close-dialog" class="icon-button" aria-label="Закрыть">×</button>
       </div>
+
       <label>Тип смены
         <select id="shift-type">
           <option value="first">Первая смена</option>
           <option value="second">Вторая смена</option>
         </select>
       </label>
+
       <div class="form-grid">
         <label>Обычные часы
           <input id="shift-hours" type="number" min="0.5" max="24" step="0.5" required>
@@ -103,14 +111,22 @@
           <input id="shift-rate" type="number" min="0" step="1" required>
         </label>
       </div>
+
       <label>Сверхурочные часы (оплата ×2)
         <input id="shift-overtime" type="number" min="0" max="24" step="0.5" value="0" required>
       </label>
+
+      <label>Премия за смену, %
+        <input id="shift-bonus" type="number" min="0" max="500" step="1" value="100" required>
+      </label>
+
       <div class="calculation">
         <div><span>Обычная оплата</span><strong id="regular-preview">0 ₽</strong></div>
         <div><span>Сверхурочные ×2</span><strong id="overtime-preview">0 ₽</strong></div>
+        <div><span>Премия</span><strong id="bonus-preview">0 ₽</strong></div>
         <div class="calculation-total"><span>Итого за день</span><strong id="day-preview">0 ₽</strong></div>
       </div>
+
       <div class="dialog-actions">
         <button type="button" id="delete-shift" class="danger-button">Удалить смену</button>
         <button type="submit" class="primary-button">Сохранить</button>
